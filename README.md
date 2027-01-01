@@ -30,17 +30,18 @@ The full story is in `dashboard.html` (download it and open it in a browser).
 - With 50 images per class, augmentation raised CNN accuracy from 69.6% to 75.2%.
   The gain shrank as data grew and was gone at 1000 per class.
 - The augmented CNN with 100 images per class (80.9%) came close to k-NN
-  with 500 (82.0%).
+  with 500 (81.9%).
 - Augmentation barely helped logistic regression with little data and hurt it
   with more. A likely reason, not tested here, is that a linear model cannot
   absorb shifts and rotations.
-- k-NN was the strongest classical method. Averaging greatly improved the
-  perceptron, which ended level with logistic regression.
+- k-NN was the strongest classical method.
 - Clusters matched the true classes only partly (ARI: k-means 0.32,
   k-medoids 0.20).
 
-Limits: three training samples per size. The CNN's settings were fixed at 1500
-steps, so large augmented sets may be undertrained.
+Limits: three training samples per size. The CNN was always trained for 1500 steps,
+so it may be undertrained on large augmented sets. Classical models were tuned once,
+at 500 images per class without augmentation, and those settings were reused everywhere,
+which may disadvantage them at other sizes.
 
 ## Background and credits
 
